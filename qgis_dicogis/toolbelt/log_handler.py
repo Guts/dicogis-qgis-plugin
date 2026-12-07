@@ -191,3 +191,61 @@ class PlgLogger(logging.Handler):
                     level=log_level,
                     duration=duration,
                 )
+
+
+class QgsMessageLogHandler(logging.Handler):
+    """Python logging handler writing to the QGIS messages panel.
+
+    Relays the logs of a library such as DicoGIS, which uses the standard
+    logging module, under a tab of its own.
+    """
+
+    LEVELS: tuple[tuple[int, Qgis.MessageLevel], ...] = (
+        (logging.CRITICAL, Qgis.MessageLevel.Critical),
+        (logging.ERROR, Qgis.MessageLevel.Critical),
+        (logging.WARNING, Qgis.MessageLevel.Warning),
+        (logging.DEBUG, Qgis.MessageLevel.Info),
+    )
+
+    def __init__(self, tag: str = __title__, level: int = logging.NOTSET) -> None:
+        """Handler writing under the tab named tag.
+
+        :param tag: tab of the messages panel
+        :type tag: str
+        :param level: minimal level of the records written
+        :type level: int
+        """
+        super().__init__(level=level)
+        self.tag = tag
+        self.setFormatter(logging.Formatter("%(name)s: %(message)s"))
+
+    @classmethod
+    def qgis_level(cls, level: int) -> Qgis.MessageLevel:
+        """QGIS message level of a Python logging level.
+
+        :param level: Python logging level
+        :type level: int
+
+        :return: the QGIS level of the highest Python level not above it
+        :rtype: Qgis.MessageLevel
+        """
+        for python_level, qgis_level in cls.LEVELS:
+            if level >= python_level:
+                return qgis_level
+        return Qgis.MessageLevel.NoLevel
+
+    def emit(self, record: logging.LogRecord) -> None:
+        """Write a record in the messages panel.
+
+        :param record: log record
+        :type record: logging.LogRecord
+        """
+        try:
+            QgsMessageLog.logMessage(
+                message=self.format(record),
+                tag=self.tag,
+                notifyUser=False,
+                level=self.qgis_level(record.levelno),
+            )
+        except Exception:  # a log must never break the caller
+            self.handleError(record)
