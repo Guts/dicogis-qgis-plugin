@@ -7,6 +7,7 @@ the real one when it's installed or embedded.
 """
 
 # standard library
+import importlib.util
 import logging
 import sys
 from types import ModuleType
@@ -179,8 +180,11 @@ def test_dicogis_logs_relayed_then_removed(
 
 def test_real_dicogis_opens(plugin: DicogisPlugin):
     """The real DicoGIS window, embedded or installed, opens inside QGIS."""
+    # skipped only when DicoGIS is neither embedded nor installed: once it's there,
+    # failing to import it is what this test is meant to catch
     add_embedded_libs_to_path()
-    pytest.importorskip("dicogis.ui.mw_dicogis", reason="DicoGIS not installed")
+    if importlib.util.find_spec("dicogis") is None:
+        pytest.skip("DicoGIS neither embedded nor installed")
 
     plugin.open_dicogis()
 
