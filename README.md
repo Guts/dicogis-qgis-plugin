@@ -1,0 +1,1 @@
+# dicogis-qgis-plugin
