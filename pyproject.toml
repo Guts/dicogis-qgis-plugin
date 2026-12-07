@@ -1,0 +1,71 @@
+# Tools configuration. The plugin isn't a Python package: qgis-plugin-ci packages
+# qgis_dicogis/ (see setup.cfg).
+
+[tool.ruff]
+extend-exclude = [".venv", ".vscode", "tests/dev", "qgis_dicogis/embedded_external_libs"]
+fix = true
+line-length = 88
+indent-width = 4
+output-format = "grouped"
+show-fixes = true
+# Python of QGIS 4.4 on Windows (OSGeo4W) and of the Linux distributions it targets
+target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = false
+docstring-code-line-length = "dynamic"
+
+[tool.ruff.lint]
+select = [
+    "A",      # flake8-builtins
+    "ANN",    # flake8-annotations
+    "B",      # flake8-bugbear
+    "C90",    # mccabe complexity
+    "E",      # pycodestyle errors
+    "ERA",    # eradicate (commented code)
+    "F",      # pyflakes
+    "I",      # isort
+    "LOG",    # flake8-logging
+    "N",      # pep8-naming
+    "PTH",    # flake8-pathlib
+    "RUF100", # unused noqa directives
+    "S",      # bandit security
+    "TC",     # flake8-type-checking
+    "T20",    # flake8-print
+    "W",      # pycodestyle warnings
+]
+ignore = [
+    "ANN201", # Missing return type annotation for public function
+    "ANN204", # Missing return type annotation for special method `__init__`
+    "ANN401", # Dynamically typed expressions (typing.Any) are disallowed in `**kwargs`
+    "E501",   # line too long (handled by ruff format)
+]
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-single-line = false
+lines-after-imports = 2
+split-on-trailing-comma = true
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["E402"]
+"docs/conf.py" = ["A001", "ANN001", "ANN2", "S101", "T20"]
+"tests/**/*.py" = ["ANN001", "ANN2", "S101", "T20"]
+
+[tool.ruff.lint.pep8-naming]
+# QGIS / Qt API overrides: names imposed by the host application
+extend-ignore-names = [
+    # plugin entry points
+    "classFactory",
+    "initGui",
+    # QgsOptionsWidgetFactory
+    "createWidget",
+]

@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - '**.py'
+      - '**.ui'
+      - .pre-commit-config.yaml
+      - pyproject.toml
       - .github/workflows/linter.yml
 
   pull_request:
@@ -13,11 +16,14 @@ on:
       - main
     paths:
       - '**.py'
+      - '**.ui'
+      - .pre-commit-config.yaml
+      - pyproject.toml
       - .github/workflows/linter.yml
 
 env:
   PROJECT_FOLDER: "qgis_dicogis"
-  PYTHON_VERSION: "3.10"
+  PYTHON_VERSION: "3.12"
 
 
 jobs:
@@ -44,12 +50,8 @@ jobs:
           python -m pip install -U pip setuptools wheel
           python -m pip install -U -r requirements/development.txt
 
-      - name: Lint with flake8
-        run: |
-          # stop the build if there are Python syntax errors or undefined names
-          flake8 ${{ env.PROJECT_FOLDER }} --count --select=E9,F63,F7,F82 --show-source --statistics
-          # exit-zero treats all errors as warnings.
-          flake8 ${{ env.PROJECT_FOLDER }} --count --exit-zero --statistics
+      - name: Run pre-commit hooks (ruff, flake8-qgis, bandit)
+        run: pre-commit run --all-files --show-diff-on-failure
 
   qt6-check:
     name: PyQt6 6️⃣
@@ -79,4 +81,3 @@ jobs:
           name: pyqgis4-checker-report
           path: pyqt6_checker.log
           retention-days: 7
-  

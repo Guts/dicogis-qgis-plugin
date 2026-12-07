@@ -15,7 +15,10 @@ See the relevant configuration file: `.pre-commit-config.yaml`.
 Make sure your code *roughly* follows [PEP-8](https://www.python.org/dev/peps/pep-0008/) and keeps things consistent with the rest of the code:
 
 - docstrings: [sphinx-style](https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html#the-sphinx-docstring-format) is used to write technical documentation.
-- formatting: [black](https://black.readthedocs.io/) is used to automatically format the code without debate.
-- sorted imports: [isort](https://pycqa.github.io/isort/) is used to sort imports
-- static analysis: [flake8](https://flake8.pycqa.org/en/latest/) is used to catch some dizziness and keep the source code healthy.
+- formatting and sorted imports: [ruff format](https://docs.astral.sh/ruff/formatter/), line length 88.
+- static analysis: [ruff](https://docs.astral.sh/ruff/) with the rules of `pyproject.toml`. `ruff check --fix` fails on what it can't fix: fix the code, or add a `# noqa: <rule>` with the reason when a rule is bypassed on purpose.
+- QGIS-specific checks: [flake8-qgis](https://github.com/GispoCoding/flake8-qgis) (`QGS1` to `QGS4` rules: no `qgis._core`, no `iface` outside the plugin class, no deprecated Qt/QGIS API).
+- security: [bandit](https://bandit.readthedocs.io/), the tool plugins.qgis.org runs on every uploaded version.
+- Qt 6: the [PyQGIS 4 checker](https://github.com/qgis/pyqgis4-checker) runs in CI (`.github/workflows/linter.yml`).
 
+Run everything the CI runs with `pre-commit run --all-files`.
