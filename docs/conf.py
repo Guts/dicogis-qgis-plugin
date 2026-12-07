@@ -91,7 +91,6 @@ html_favicon: str = str(__about__.__icon_path__)
 html_logo: str = str(__about__.__icon_path__)
 html_theme = "sphinx_rtd_theme"
 html_theme_options: dict[str, bool | int | str] = {
-    "display_version": True,
     "logo_only": False,
     "prev_next_buttons_location": "both",
     "style_external_links": True,
