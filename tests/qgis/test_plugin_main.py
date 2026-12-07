@@ -43,7 +43,7 @@ class FakeDicoGIS(QMainWindow):
 
 
 class OldFakeDicoGIS(QMainWindow):
-    """A DicoGIS older than 4.3: no run_finished signal."""
+    """A DicoGIS older than 4.2.1: no run_finished signal."""
 
 
 def fake_dicogis(
@@ -52,7 +52,7 @@ def fake_dicogis(
     """Make `import dicogis.ui.mw_dicogis` give window_class, or fail if None."""
     monkeypatch.setattr(plugin_main, "add_embedded_libs_to_path", lambda: False)
     about = ModuleType("dicogis.__about__")
-    about.__version__ = "4.3.0"
+    about.__version__ = "4.2.1"
     monkeypatch.setitem(sys.modules, "dicogis", ModuleType("dicogis"))
     monkeypatch.setitem(sys.modules, "dicogis.__about__", about)
     monkeypatch.setitem(sys.modules, "dicogis.ui", ModuleType("dicogis.ui"))
@@ -123,7 +123,7 @@ def test_open_too_old_dicogis(
 
     assert plugin.dicogis_window is None
     messages = qgis_iface.messageBar().get_messages(Qgis.MessageLevel.Critical)
-    assert any("4.3" in message for message in messages)
+    assert any("4.2.1" in message for message in messages)
 
 
 def test_single_window(

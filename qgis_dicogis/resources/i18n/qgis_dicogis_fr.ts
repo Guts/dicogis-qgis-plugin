@@ -4,34 +4,34 @@
   <context>
     <name>DicogisPlugin</name>
     <message>
-        <location filename="../../plugin_main.py" line="99" />
+        <location filename="../../plugin_main.py" line="100" />
         <source>Open DicoGIS</source>
         <translation>Ouvrir DicoGIS</translation>
     </message>
     <message>
-        <location filename="../../plugin_main.py" line="104" />
+        <location filename="../../plugin_main.py" line="105" />
         <source>Inventory the geospatial datasets of a folder or a database</source>
         <translation>Inventorier les données géographiques d'un dossier ou d'une base de données</translation>
     </message>
     <message>
-        <location filename="../../plugin_main.py" line="110" />
+        <location filename="../../plugin_main.py" line="111" />
         <source>Help</source>
         <translation>Aide</translation>
     </message>
     <message>
-        <location filename="../../plugin_main.py" line="120" />
+        <location filename="../../plugin_main.py" line="121" />
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../../plugin_main.py" line="216" />
+        <location filename="../../plugin_main.py" line="222" />
         <source>DicoGIS can't be loaded: {}. The plugin package may be incomplete, see the documentation.</source>
         <translation>DicoGIS ne peut pas être chargé : {}. Le paquet de l'extension est peut-être incomplet, voir la documentation.</translation>
     </message>
     <message>
-        <location filename="../../plugin_main.py" line="228" />
-        <source>DicoGIS {} is too old to run inside QGIS: 4.3 or later is needed.</source>
-        <translation>DicoGIS {} est trop ancien pour fonctionner dans QGIS : la version 4.3 ou ultérieure est nécessaire.</translation>
+        <location filename="../../plugin_main.py" line="234" />
+        <source>DicoGIS {} is too old to run inside QGIS: 4.2.1 or later is needed.</source>
+        <translation>DicoGIS {} est trop ancien pour fonctionner dans QGIS : la version 4.2.1 ou ultérieure est nécessaire.</translation>
     </message>
 </context><context>
     <name>wdg_qgis_dicogis_settings</name>

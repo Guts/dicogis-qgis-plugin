@@ -232,7 +232,7 @@ class DicogisPlugin:
         if not hasattr(DicoGIS, "run_finished"):
             self.log(
                 message=self.tr(
-                    "DicoGIS {} is too old to run inside QGIS: 4.3 or later is needed."
+                    "DicoGIS {} is too old to run inside QGIS: 4.2.1 or later is needed."
                 ).format(dicogis_version),
                 log_level=Qgis.MessageLevel.Critical,
                 push=True,

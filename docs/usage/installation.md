@@ -17,7 +17,7 @@ The plugin of a pull request is a zip file attached to the run of its `📦 Pack
 
 ## DicoGIS installed in the Python of QGIS
 
-To use another DicoGIS than the embedded one (a development clone installed with `pip install -e`, for instance), set the environment variable `QGIS_DICOGIS_EMBEDDED_LIBS` to `off` (only the installed DicoGIS is used) or keep the default, `append` (an installed DicoGIS wins over the embedded one). It must be 4.3 or later.
+To use another DicoGIS than the embedded one (a development clone installed with `pip install -e`, for instance), set the environment variable `QGIS_DICOGIS_EMBEDDED_LIBS` to `off` (only the installed DicoGIS is used) or keep the default, `append` (an installed DicoGIS wins over the embedded one). It must be 4.2.1 or later.
 
 ## Using this plugin with QGIS Deployment Toolbelt (QDT)
 
