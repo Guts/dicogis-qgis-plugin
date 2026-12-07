@@ -16,7 +16,7 @@ from qgis_dicogis.toolbelt.env_var_parser import EnvVarParser
 
 
 # -- GLOBALS --
-PREFIX_ENV_VARIABLE = "QGIS_QGIS_DICOGIS_"
+PREFIX_ENV_VARIABLE = "QGIS_DICOGIS_"
 
 # ############################################################################
 # ########## Classes ###############
