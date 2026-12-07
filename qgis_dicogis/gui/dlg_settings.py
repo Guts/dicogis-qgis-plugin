@@ -1,4 +1,4 @@
-#! python3  # noqa: E265
+#! python3
 
 """
 Plugin settings form integrated into QGIS 'Options' menu.
@@ -30,6 +30,7 @@ from qgis_dicogis.__about__ import (
 from qgis_dicogis.toolbelt import PlgLogger, PlgOptionsManager
 from qgis_dicogis.toolbelt.preferences import PlgSettingsStructure
 
+
 if TYPE_CHECKING:
     from collections.abc import Callable
 
@@ -56,7 +57,7 @@ class ConfigOptionsPage(QgsOptionsPageWidget):
         self.setObjectName(f"mOptionsPage{__title__}")
         self.initGui()
 
-    def initGui(self) -> None:  # noqa: N802
+    def initGui(self) -> None:
         """Set up UI elements."""
         # header
         report_context_message: str = quote(
@@ -89,7 +90,7 @@ class ConfigOptionsPage(QgsOptionsPageWidget):
                 ),
             )
         )
-        
+
         self.btn_reset.setIcon(QIcon(QgsApplication.iconPath("mActionUndo.svg")))
         self.btn_reset.pressed.connect(self.on_reset_settings)
 
@@ -149,7 +150,7 @@ class PlgOptionsFactory(QgsOptionsWidgetFactory):
         """
         return QIcon(str(__icon_path__))
 
-    def createWidget(self, parent: QWidget) -> ConfigOptionsPage:  # noqa: N802
+    def createWidget(self, parent: QWidget) -> ConfigOptionsPage:
         """Create settings widget.
 
         :param parent: Qt parent where to include the options page.

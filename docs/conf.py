@@ -12,11 +12,13 @@ from pathlib import Path
 # 3rd party
 import keepachangelog
 
+
 # move into project package
 sys.path.insert(0, f"{Path(__file__).parent.parent.resolve()}")
 
 # Package
 from qgis_dicogis import __about__
+
 
 # -- Logging setup --
 logger: logging.Logger = logging.getLogger(__name__)
@@ -87,8 +89,6 @@ pygments_style: str = "sphinx"
 
 html_favicon: str = str(__about__.__icon_path__)
 html_logo: str = str(__about__.__icon_path__)
-# uncomment next line if you store some statics which are not directly linked into the markdown/RST files
-# html_static_path = ["static/include_additional"]
 html_theme = "sphinx_rtd_theme"
 html_theme_options: dict[str, bool | int | str] = {
     "display_version": True,

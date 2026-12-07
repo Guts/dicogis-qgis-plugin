@@ -1,10 +1,9 @@
-#! python3  # noqa: E265
+#! python3
 
 """Main plugin module."""
 
 # standard
 from functools import partial
-from pathlib import Path
 
 # PyQGIS
 from qgis.core import Qgis, QgsApplication, QgsSettings
@@ -23,6 +22,7 @@ from qgis_dicogis.__about__ import (
 from qgis_dicogis.gui.dlg_settings import PlgOptionsFactory
 from qgis_dicogis.toolbelt import PlgLogger
 
+
 # ############################################################################
 # ########## Classes ###############
 # ##################################
@@ -38,14 +38,13 @@ class DicogisPlugin:
         """
         self.iface = iface
         self.log = PlgLogger().log
-        
 
         # translation
         # initialize the locale
         self.locale: str = QgsSettings().value("locale/userLocale", QLocale().name())[
             0:2
         ]
-        locale_path: Path = (
+        locale_path = (
             DIR_PLUGIN_ROOT
             / "resources"
             / "i18n"
@@ -60,7 +59,7 @@ class DicogisPlugin:
             self.translator.load(str(locale_path.resolve()))
             QCoreApplication.installTranslator(self.translator)
 
-    def initGui(self) -> None:  # noqa: N802
+    def initGui(self) -> None:
         """Set up plugin UI elements."""
 
         # settings page within the QGIS preferences menu
@@ -90,7 +89,7 @@ class DicogisPlugin:
 
         # -- Menu
         self.iface.addPluginToMenu(__title__, self.action_settings)
-        self.iface.addPluginToMenu(__title__, self.action_help)# -- Help menu
+        self.iface.addPluginToMenu(__title__, self.action_help)  # -- Help menu
 
         # documentation
         self.iface.pluginHelpMenu().addSeparator()

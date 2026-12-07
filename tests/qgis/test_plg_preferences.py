@@ -1,4 +1,4 @@
-#! python3  # noqa E265
+#! python3
 
 """
 Usage from the repo root folder:
@@ -24,6 +24,7 @@ from qgis_dicogis.toolbelt.preferences import (
     PlgOptionsManager,
     PlgSettingsStructure,
 )
+
 
 # ############################################################################
 # ########## Classes #############

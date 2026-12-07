@@ -1,4 +1,4 @@
-#! python3  # noqa: E265
+#! python3
 
 # standard library
 import logging
@@ -14,6 +14,7 @@ from qgis.utils import iface
 # project package
 import qgis_dicogis.toolbelt.preferences as plg_prefs_hdlr
 from qgis_dicogis.__about__ import __title__
+
 
 # ############################################################################
 # ########## Classes ###############
@@ -37,7 +38,7 @@ class PlgLogger(logging.Handler):
         button_connect: Callable | None = None,
         # parent
         parent_location: QWidget | None = None,
-    ):
+    ) -> None:
         """Send messages to QGIS messages windows and to the user as a message bar. \
         Plugin name is used as title. If debug mode is disabled, only warnings and \
         errors or with push are sent.
@@ -136,7 +137,7 @@ class PlgLogger(logging.Handler):
                 err_msg = "Log message must be a string, not: {}. Trace: {}".format(
                     type(message), err
                 )
-                logging.error(err_msg)
+                logging.getLogger(__title__).error(err_msg)
                 message = err_msg
 
         # send it to QGIS messages panel

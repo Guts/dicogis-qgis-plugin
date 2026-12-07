@@ -1,4 +1,4 @@
-#! python3  # noqa E265
+#! python3
 
 """
 Usage from the repo root folder:
@@ -19,6 +19,7 @@ from packaging.version import parse
 
 # project
 from qgis_dicogis import __about__
+
 
 # ############################################################################
 # ########## Classes #############

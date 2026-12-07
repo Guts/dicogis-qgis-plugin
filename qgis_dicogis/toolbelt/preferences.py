@@ -1,4 +1,4 @@
-#! python3  # noqa: E265
+#! python3
 
 """Plugin settings."""
 
@@ -13,6 +13,7 @@ from qgis.core import Qgis, QgsSettings
 import qgis_dicogis.toolbelt.log_handler as log_hdlr
 from qgis_dicogis.__about__ import __title__, __version__
 from qgis_dicogis.toolbelt.env_var_parser import EnvVarParser
+
 
 # -- GLOBALS --
 PREFIX_ENV_VARIABLE = "QGIS_QGIS_DICOGIS_"
@@ -80,7 +81,9 @@ class PlgOptionsManager:
             else:
                 default_value = None
             try:
-                value = settings.value(key=i.name, defaultValue=default_value, type=i.type)
+                value = settings.value(
+                    key=i.name, defaultValue=default_value, type=i.type
+                )
                 # If environnement variable used, get value from environnement variable
                 env_variable = env_variable_settings.env_variable_used(i.name)
                 if env_variable:
@@ -99,7 +102,9 @@ class PlgOptionsManager:
         return options
 
     @staticmethod
-    def get_value_from_key(key: str, default=None, expected_type=None) -> None | Any:
+    def get_value_from_key(
+        key: str, default: Any = None, expected_type: type | None = None
+    ) -> Any:
         """Return the value of a plugin setting by its key.
 
         :param key: setting key, must be an attribute of PlgSettingsStructure
@@ -141,7 +146,7 @@ class PlgOptionsManager:
         return out_value
 
     @classmethod
-    def set_value_from_key(cls, key: str, value) -> bool:
+    def set_value_from_key(cls, key: str, value: Any) -> bool:
         """Set plugin setting value using the key.
 
         :param key: setting key, must be an attribute of PlgSettingsStructure
