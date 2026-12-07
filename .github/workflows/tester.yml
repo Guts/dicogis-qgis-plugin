@@ -1,0 +1,160 @@
+name: "🎳 Tester"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.py'
+      - .github/workflows/tester.yml
+      - requirements/embedded.txt
+      - requirements/testing.txt
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**.py'
+      - .github/workflows/tester.yml
+      - requirements/embedded.txt
+      - requirements/testing.txt
+
+env:
+  PROJECT_FOLDER: "qgis_dicogis"
+  PYTHON_VERSION: "3.12"
+  # DicoGIS embedded for the tests inside QGIS: its development version, to catch
+  # what would break the plugin before it is released
+  DICOGIS_GIT_REF: "master"
+
+
+jobs:
+  tests-unit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          cache: "pip"
+          cache-dependency-path: "requirements/testing.txt"
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Python requirements
+        run: |
+          python -m pip install -U pip setuptools wheel
+          python -m pip install -U -r requirements/testing.txt
+
+      - name: Run Unit tests
+        run: pytest -p no:qgis tests/unit/
+
+  build-dicogis:
+    name: DicoGIS wheel
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get DicoGIS source code
+        uses: actions/checkout@v6
+        with:
+          repository: Guts/DicoGIS
+          ref: ${{ env.DICOGIS_GIT_REF }}
+          # version derived from the git tags by setuptools-scm
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Compile DicoGIS translations
+        run: |
+          sudo apt update
+          sudo apt install -y qt6-l10n-tools
+          for lang in fr es; do
+            /usr/lib/qt6/bin/lrelease dicogis/ui/i18n/dicogis_$lang.ts -qm dicogis/ui/i18n/dicogis_$lang.qm
+          done
+
+      - name: Build the wheel
+        run: |
+          python -m pip install -U pip build
+          python -m build --wheel --outdir dist/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dicogis-wheel
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 7
+
+  test-qgis:
+    name: QGIS ${{ matrix.qgis_version }}
+    runs-on: ubuntu-latest
+    needs:
+      - build-dicogis
+
+    strategy:
+      fail-fast: false
+      matrix:
+        qgis_version:
+          - "4.4"
+          - "latest"
+
+    container:
+      image: qgis/qgis:${{ matrix.qgis_version }}
+      env:
+        CI: true
+        DISPLAY: ":1"
+        MUTE_LOGS: true
+        NO_MODALS: 1
+        PYTHONPATH: "/usr/share/qgis/python/plugins:/usr/share/qgis/python:."
+        QT_QPA_PLATFORM: "offscreen"
+        WITH_PYTHON_PEP: false
+      volumes:
+        # Mount the X11 socket to allow GUI applications to run
+        - /tmp/.X11-unix:/tmp/.X11-unix
+        # Mount the workspace directory to the container
+        - ${{ github.workspace }}:/home/root/
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v6
+
+      - name: Print QGIS version
+        run: qgis --version
+
+      - name: Download the DicoGIS wheel
+        uses: actions/download-artifact@v8
+        with:
+          name: dicogis-wheel
+          path: /tmp/dicogis-wheel
+
+      - name: Install Python requirements
+        run: |
+          apt update && apt install -y python3-pip python3-venv pipx
+          # Create a virtual environment
+          cd /home/root/
+          pipx run qgis-venv-creator --venv-name ".venv"
+          # Activate the virtual environment
+          . .venv/bin/activate
+          # Install the requirements
+          python3 -m pip install -U -r requirements/testing.txt
+
+      - name: Embed DicoGIS and its dependencies, as the packaging does
+        run: |
+          cd /home/root/
+          . .venv/bin/activate
+          grep -v "^dicogis" requirements/embedded.txt > /tmp/embedded-without-dicogis.txt
+          python3 -m pip install --no-deps --only-binary=:all: \
+            --target qgis_dicogis/embedded_external_libs \
+            -r /tmp/embedded-without-dicogis.txt /tmp/dicogis-wheel/*.whl
+
+      - name: Run tests inside QGIS
+        run: |
+          cd /home/root/
+          # Activate the virtual environment
+          . .venv/bin/activate
+          # xvfb-run is used to run the tests in a virtual framebuffer
+          # This is necessary because QGIS requires a display to run
+          xvfb-run python3 -m pytest tests/qgis --junitxml=junit/test-results-qgis.xml --cov-report=xml:coverage-reports/coverage-qgis.xml

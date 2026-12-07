@@ -1,0 +1,34 @@
+# Contributing Guidelines
+
+First off, thanks for considering to contribute to this project!
+
+These are mostly guidelines, not rules. Use your best judgment, and feel free to propose changes to this document in a pull request.
+
+## Git hooks
+
+We use git hooks through [pre-commit](https://pre-commit.com/) to enforce and automatically check some "rules". Please install them (`pre-commit install`) before to push any commit.
+
+See the relevant configuration file: `.pre-commit-config.yaml`.
+
+## Code Style
+
+Make sure your code *roughly* follows [PEP-8](https://www.python.org/dev/peps/pep-0008/) and keeps things consistent with the rest of the code:
+
+- docstrings: [sphinx-style](https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html#the-sphinx-docstring-format) is used to write technical documentation.
+- formatting and sorted imports: [ruff format](https://docs.astral.sh/ruff/formatter/), line length 88.
+- static analysis: [ruff](https://docs.astral.sh/ruff/) with the rules of `pyproject.toml`. `ruff check --fix` fails on what it can't fix: fix the code, or add a `# noqa: <rule>` with the reason when a rule is bypassed on purpose.
+- QGIS-specific checks: [flake8-qgis](https://github.com/GispoCoding/flake8-qgis) (`QGS1` to `QGS4` rules: no `qgis._core`, no `iface` outside the plugin class, no deprecated Qt/QGIS API).
+- security: [bandit](https://bandit.readthedocs.io/), the tool plugins.qgis.org runs on every uploaded version.
+- Qt 6: the [PyQGIS 4 checker](https://github.com/qgis/pyqgis4-checker) runs in CI (`.github/workflows/linter.yml`).
+
+Run everything the CI runs with `pre-commit run --all-files`.
+
+## Embedded packages
+
+The plugin embeds DicoGIS and the dependencies QGIS doesn't ship (`requirements/embedded.txt`), installed at packaging time in `qgis_dicogis/embedded_external_libs/` (ignored by git) and put on `sys.path` when DicoGIS is first opened. To get them in a development copy of the plugin:
+
+```sh
+python -m pip install --no-deps --only-binary=:all: --target qgis_dicogis/embedded_external_libs -r requirements/embedded.txt
+```
+
+`QGIS_DICOGIS_EMBEDDED_LIBS` sets where they go on `sys.path`: `append` (default, the packages already installed in QGIS's Python win), `prepend` (the embedded ones win) or `off` (DicoGIS installed in QGIS's Python, for instance with `pip install -e` of a DicoGIS clone).

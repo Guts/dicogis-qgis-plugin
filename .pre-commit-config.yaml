@@ -1,0 +1,63 @@
+exclude: ".venv|__pycache__|tests/dev/|tests/fixtures/|embedded_external_libs/"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args:
+          - --maxkb=500
+      - id: check-builtin-literals
+      - id: check-case-conflict
+      - id: check-illegal-windows-names
+      - id: check-toml
+      - id: check-xml # Qt Designer .ui files, .ts translations
+      - id: check-yaml
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: fix-byte-order-marker
+      - id: trailing-whitespace
+        args:
+          - --markdown-linebreak-ext=md
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: "v0.17.6"
+    hooks:
+      - id: ruff-check
+        args:
+          - --fix
+        types_or:
+          - python
+          - pyi
+      - id: ruff-format
+        types_or:
+          - python
+          - pyi
+
+  # QGIS-specific checks (flake8-qgis) and fatal errors only: style is ruff's job
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.4.1
+    hooks:
+      - id: flake8
+        files: ^qgis_dicogis/.*\.py$
+        additional_dependencies:
+          - flake8-qgis
+        args:
+          - --select=E9,F63,F7,F82,QGS1,QGS2,QGS3,QGS4
+          - --ignore=QGS201,QGS202
+          # iface injected by classFactory into the plugin class: allowed there only
+          - --per-file-ignores=qgis_dicogis/plugin_main.py:QGS105
+
+  # Same tool as the plugins.qgis.org security scan (blocking on any finding there)
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        files: ^qgis_dicogis/.*\.py$
+        args:
+          - --quiet
+
+ci:
+  autoupdate_schedule: quarterly
+  skip: []
+  submodules: false

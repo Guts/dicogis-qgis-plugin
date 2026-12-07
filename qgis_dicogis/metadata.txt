@@ -1,0 +1,26 @@
+[general]
+name=DicoGIS
+description=Describe the geospatial datasets of a folder tree or a PostGIS database, and publish their metadata, from QGIS.
+category=None
+hasProcessingProvider=False
+about=DicoGIS inventories the geospatial datasets of a folder tree or of PostGIS databases (CRS, geometry, fields, extent, size...), writes them in an Excel workbook, JSON or ISO 19139 files, and publishes them to a uData or GeoNetwork catalog. This plugin opens the DicoGIS window inside QGIS. It embeds the dicogis Python package and its pure-Python dependencies (openpyxl, pgserviceparser); it relies on lxml, shipped with QGIS.
+icon=resources/images/dicogis.png
+tags=metadata,inventory,catalog,GeoNetwork,uData,PostGIS,ISO 19139,Excel
+
+# credits and contact
+author=Julien Moura
+email=dev@ingeoveritas.com
+homepage=https://guts.github.io/dicogis-qgis-plugin/
+repository=https://github.com/Guts/dicogis-qgis-plugin/
+tracker=https://github.com/Guts/dicogis-qgis-plugin/issues/
+
+# QGIS context
+deprecated=False
+experimental=True
+plugin_dependencies=
+qgisMinimumVersion=4.4
+qgisMaximumVersion=4.99
+
+# versioning
+version=0.1.0
+changelog=
