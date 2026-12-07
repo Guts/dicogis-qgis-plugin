@@ -2,7 +2,7 @@ name: "📦 Package & 🚀 Release"
 
 env:
   PROJECT_FOLDER: qgis_dicogis
-  PYTHON_VERSION: "3.10"
+  PYTHON_VERSION: "3.12"
 
 on:
   push:
@@ -11,11 +11,18 @@ on:
     paths:
       - .github/workflows/package_and_release.yml
       - 'docs/**/*'
-      - "qgis_dicogis/**/*.py"
-      - "qgis_dicogis/metadata.txt"
+      - "qgis_dicogis/**/*"
       - requirements/embedded.txt
     tags:
       - "*"
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/package_and_release.yml
+      - "qgis_dicogis/**/*"
+      - requirements/embedded.txt
 
 # Allow one concurrent deployment per branch/pr
 concurrency:
@@ -31,23 +38,13 @@ jobs:
       - name: Get source code
         uses: actions/checkout@v6
 
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
       - name: Install translation requirements
         run: |
           sudo apt update
-          sudo apt install qt5-qmake qttools5-dev-tools pyqt5-dev-tools
-
-      - name: Update translations
-        run: |
-            python3 scripts/generate_translation_profile.py
-            pylupdate5 -noobsolete -verbose ${{ env.PROJECT_FOLDER }}/resources/i18n/plugin_translation.pro
+          sudo apt install qt6-l10n-tools
 
       - name: Compile translations
-        run: lrelease ${{ env.PROJECT_FOLDER }}/resources/i18n/*.ts
+        run: /usr/lib/qt6/bin/lrelease ${{ env.PROJECT_FOLDER }}/resources/i18n/*.ts
 
       - uses: actions/upload-artifact@v7
         with:
@@ -107,9 +104,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # plugins.xml for the GitHub Pages of the repository, once they're enabled
+          PAGES_URL=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url' 2>/dev/null || true)
           qgis-plugin-ci package latest \
             --allow-uncommitted-changes \
-            --plugin-repo-url $(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url')
+            ${PAGES_URL:+--plugin-repo-url "$PAGES_URL"}
 
       - uses: actions/upload-artifact@v7
         with:
