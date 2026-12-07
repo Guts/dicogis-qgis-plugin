@@ -1,5 +1,5 @@
 # Development dependencies
 # ------------------------
 
-pre-commit>=4.6.0,<5
+pre-commit>=4.7.0,<5
 ruff>=0.17.6,<0.18
