@@ -22,3 +22,13 @@ Make sure your code *roughly* follows [PEP-8](https://www.python.org/dev/peps/pe
 - Qt 6: the [PyQGIS 4 checker](https://github.com/qgis/pyqgis4-checker) runs in CI (`.github/workflows/linter.yml`).
 
 Run everything the CI runs with `pre-commit run --all-files`.
+
+## Embedded packages
+
+The plugin embeds DicoGIS and the dependencies QGIS doesn't ship (`requirements/embedded.txt`), installed at packaging time in `qgis_dicogis/embedded_external_libs/` (ignored by git) and put on `sys.path` when DicoGIS is first opened. To get them in a development copy of the plugin:
+
+```sh
+python -m pip install --no-deps --only-binary=:all: --target qgis_dicogis/embedded_external_libs -r requirements/embedded.txt
+```
+
+`QGIS_DICOGIS_EMBEDDED_LIBS` sets where they go on `sys.path`: `append` (default, the packages already installed in QGIS's Python win), `prepend` (the embedded ones win) or `off` (DicoGIS installed in QGIS's Python, for instance with `pip install -e` of a DicoGIS clone).

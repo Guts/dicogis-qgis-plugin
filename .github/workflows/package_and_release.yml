@@ -13,6 +13,7 @@ on:
       - 'docs/**/*'
       - "qgis_dicogis/**/*.py"
       - "qgis_dicogis/metadata.txt"
+      - requirements/embedded.txt
     tags:
       - "*"
 
@@ -85,13 +86,22 @@ jobs:
           name: translations-build
           path: ${{ env.PROJECT_FOLDER }}
 
+      - name: Embed DicoGIS and its dependencies missing from QGIS
+        run: |
+          python -m pip install --no-deps --no-compile --only-binary=:all: \
+            --target ${{ env.PROJECT_FOLDER }}/embedded_external_libs \
+            -r requirements/embedded.txt
+          # console scripts of the CLI: useless inside QGIS
+          rm -rf ${{ env.PROJECT_FOLDER }}/embedded_external_libs/bin
+
       - name: Amend gitignore to include compiled translations and add it to tracked files
         run: |
           # include compiled translations
           sed -i "s|^*.qm.*| |" .gitignore
 
-          # git add full project
+          # git add full project, embedded packages included (ignored by git)
           git add ${{ env.PROJECT_FOLDER }}/
+          git add --force ${{ env.PROJECT_FOLDER }}/embedded_external_libs/
 
       - name: Package the latest version
         env:
@@ -142,13 +152,22 @@ jobs:
           name: translations-build
           path: ${{ env.PROJECT_FOLDER }}
 
+      - name: Embed DicoGIS and its dependencies missing from QGIS
+        run: |
+          python -m pip install --no-deps --no-compile --only-binary=:all: \
+            --target ${{ env.PROJECT_FOLDER }}/embedded_external_libs \
+            -r requirements/embedded.txt
+          # console scripts of the CLI: useless inside QGIS
+          rm -rf ${{ env.PROJECT_FOLDER }}/embedded_external_libs/bin
+
       - name: Amend gitignore to include compiled translations and add it to tracked files
         run: |
           # include compiled translations
           sed -i "s|^*.qm.*| |" .gitignore
 
-          # git add full project
+          # git add full project, embedded packages included (ignored by git)
           git add ${{ env.PROJECT_FOLDER }}/
+          git add --force ${{ env.PROJECT_FOLDER }}/embedded_external_libs/
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
