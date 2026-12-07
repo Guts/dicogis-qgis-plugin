@@ -75,12 +75,13 @@ class DicogisPlugin:
             DIR_PLUGIN_ROOT
             / "resources"
             / "i18n"
-            / f"{__title__.lower()}_{self.locale}.qm"
+            / f"{DIR_PLUGIN_ROOT.name}_{self.locale}.qm"
         )
         self.log(
             message=f"Translation: {self.locale}, {locale_path}",
             log_level=Qgis.MessageLevel.NoLevel,
         )
+        self.translator: QTranslator | None = None
         if locale_path.exists():
             self.translator = QTranslator()
             self.translator.load(str(locale_path.resolve()))
@@ -180,6 +181,11 @@ class DicogisPlugin:
         # -- Clean up toolbar
         self.iface.mainWindow().removeToolBar(self.toolbar)
         self.toolbar.deleteLater()
+
+        # -- Translator of the plugin
+        if self.translator is not None:
+            QCoreApplication.removeTranslator(self.translator)
+            self.translator = None
 
         # -- Clean up preferences panel in QGIS settings
         self.iface.unregisterOptionsWidgetFactory(self.options_factory)
