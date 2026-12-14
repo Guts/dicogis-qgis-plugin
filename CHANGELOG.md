@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 -->
 
+## 1.0.0-beta3 - 2026-12-14
+
+- rename src folder in `diqogis` to match official repository folder name
+
 ## 1.0.0-beta2 - 2026-12-14
 
 - First release: a toolbar and a menu open the DicoGIS window inside QGIS 4.4 or later
