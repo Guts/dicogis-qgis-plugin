@@ -16,15 +16,15 @@ export PATH="/usr/lib/qt6/bin:$PATH"
 1. Update the `.ts` files from the `.py` and `.ui` files of the plugin:
 
     ```sh
-    pylupdate6 --no-obsolete --exclude "embedded_external_libs/*" qgis_dicogis --ts qgis_dicogis/resources/i18n/qgis_dicogis_fr.ts
+    pylupdate6 --no-obsolete --exclude "embedded_external_libs/*" diqogis --ts diqogis/resources/i18n/diqogis_fr.ts
     ```
 
-1. Translate with Qt Linguist (`linguist qgis_dicogis/resources/i18n/*.ts`) or directly in the `.ts` files.
+1. Translate with Qt Linguist (`linguist diqogis/resources/i18n/*.ts`) or directly in the `.ts` files.
 
 1. Compile them to test locally:
 
     ```sh
-    lrelease qgis_dicogis/resources/i18n/*.ts
+    lrelease diqogis/resources/i18n/*.ts
     ```
 
-The `.qm` files aren't versioned: the packaging workflow compiles them. The plugin loads `qgis_dicogis_<language>.qm`, the language being the two first letters of the locale of QGIS. To add a language, create its `.ts` file with the first command (`--ts qgis_dicogis/resources/i18n/qgis_dicogis_<language>.ts`).
+The `.qm` files aren't versioned: the packaging workflow compiles them. The plugin loads `diqogis_<language>.qm`, the language being the two first letters of the locale of QGIS. To add a language, create its `.ts` file with the first command (`--ts diqogis/resources/i18n/diqogis_<language>.ts`).

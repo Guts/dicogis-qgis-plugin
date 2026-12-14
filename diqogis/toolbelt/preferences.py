@@ -10,9 +10,9 @@ from typing import Any
 from qgis.core import Qgis, QgsSettings
 
 # package
-import qgis_dicogis.toolbelt.log_handler as log_hdlr
-from qgis_dicogis.__about__ import __title__, __version__
-from qgis_dicogis.toolbelt.env_var_parser import EnvVarParser
+import diqogis.toolbelt.log_handler as log_hdlr
+from diqogis.__about__ import __title__, __version__
+from diqogis.toolbelt.env_var_parser import EnvVarParser
 
 
 # -- GLOBALS --

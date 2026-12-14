@@ -20,7 +20,7 @@ on:
       - requirements/testing.txt
 
 env:
-  PROJECT_FOLDER: "qgis_dicogis"
+  PROJECT_FOLDER: "diqogis"
   PYTHON_VERSION: "3.12"
   # DicoGIS embedded for the tests inside QGIS: its development version, to catch
   # what would break the plugin before it is released
@@ -147,7 +147,7 @@ jobs:
           . .venv/bin/activate
           grep -v "^dicogis" requirements/embedded.txt > /tmp/embedded-without-dicogis.txt
           python3 -m pip install --no-deps --only-binary=:all: \
-            --target qgis_dicogis/embedded_external_libs \
+            --target diqogis/embedded_external_libs \
             -r /tmp/embedded-without-dicogis.txt /tmp/dicogis-wheel/*.whl
 
       - name: Run tests inside QGIS

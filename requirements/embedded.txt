@@ -1,6 +1,6 @@
 # Embedded in the plugin
 # ----------------------
-# Installed with `pip install --no-deps --target qgis_dicogis/embedded_external_libs`
+# Installed with `pip install --no-deps --target diqogis/embedded_external_libs`
 # (see CONTRIBUTING.md): only what QGIS doesn't ship and DicoGIS needs inside QGIS.
 # lxml (ISO 19139) comes with QGIS (MetaSearch); requests, typer and notify-py are
 # only used by the CLI or outside QGIS.

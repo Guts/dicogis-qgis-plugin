@@ -1,7 +1,7 @@
 name: "📦 Package & 🚀 Release"
 
 env:
-  PROJECT_FOLDER: qgis_dicogis
+  PROJECT_FOLDER: diqogis
   PYTHON_VERSION: "3.12"
 
 on:
@@ -11,7 +11,7 @@ on:
     paths:
       - .github/workflows/package_and_release.yml
       - 'docs/**/*'
-      - "qgis_dicogis/**/*"
+      - "diqogis/**/*"
       - requirements/embedded.txt
     tags:
       - "*"
@@ -21,7 +21,7 @@ on:
       - main
     paths:
       - .github/workflows/package_and_release.yml
-      - "qgis_dicogis/**/*"
+      - "diqogis/**/*"
       - requirements/embedded.txt
 
 # Allow one concurrent deployment per branch/pr

@@ -15,16 +15,16 @@ from qgis.PyQt.QtGui import QDesktopServices, QIcon
 from qgis.PyQt.QtWidgets import QAction, QToolBar
 
 # project
-from qgis_dicogis.__about__ import (
+from diqogis.__about__ import (
     DIR_PLUGIN_ROOT,
     __icon_path__,
     __title__,
     __uri_homepage__,
 )
-from qgis_dicogis.embedded_libs import add_embedded_libs_to_path
-from qgis_dicogis.gui.dlg_settings import PlgOptionsFactory
-from qgis_dicogis.toolbelt import PlgLogger, PlgOptionsManager
-from qgis_dicogis.toolbelt.log_handler import QgsMessageLogHandler
+from diqogis.embedded_libs import add_embedded_libs_to_path
+from diqogis.gui.dlg_settings import PlgOptionsFactory
+from diqogis.toolbelt import PlgLogger, PlgOptionsManager
+from diqogis.toolbelt.log_handler import QgsMessageLogHandler
 
 
 if TYPE_CHECKING:

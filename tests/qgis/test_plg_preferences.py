@@ -18,8 +18,8 @@ from unittest.mock import patch
 from qgis.testing import unittest
 
 # project
-from qgis_dicogis.__about__ import __version__
-from qgis_dicogis.toolbelt.preferences import (
+from diqogis.__about__ import __version__
+from diqogis.toolbelt.preferences import (
     PREFIX_ENV_VARIABLE,
     PlgOptionsManager,
     PlgSettingsStructure,

@@ -1,8 +1,8 @@
 # Tools configuration. The plugin isn't a Python package: qgis-plugin-ci packages
-# qgis_dicogis/ (see setup.cfg).
+# diqogis/ (see setup.cfg).
 
 [tool.ruff]
-extend-exclude = [".venv", ".vscode", "tests/dev", "qgis_dicogis/embedded_external_libs"]
+extend-exclude = [".venv", ".vscode", "tests/dev", "diqogis/embedded_external_libs"]
 fix = true
 line-length = 88
 indent-width = 4

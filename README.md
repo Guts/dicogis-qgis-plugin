@@ -29,7 +29,7 @@ See the [contribution guidelines](CONTRIBUTING.md) and the [development document
 python -m pip install -U -r requirements/development.txt
 pre-commit install
 # DicoGIS and its dependencies, as the packaging embeds them
-python -m pip install --no-deps --only-binary=:all: --target qgis_dicogis/embedded_external_libs -r requirements/embedded.txt
+python -m pip install --no-deps --only-binary=:all: --target diqogis/embedded_external_libs -r requirements/embedded.txt
 ```
 
 The plugin was generated with the [QGIS Plugin Templater](https://oslandia.gitlab.io/qgis/template-qgis-plugin/) by Oslandia.

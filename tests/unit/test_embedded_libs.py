@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 # project
-from qgis_dicogis.embedded_libs import (
+from diqogis.embedded_libs import (
     ENV_EMBEDDED_LIBS,
     EmbeddedLibsMode,
     add_embedded_libs_to_path,

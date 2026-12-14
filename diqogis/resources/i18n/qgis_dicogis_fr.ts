@@ -34,7 +34,7 @@
         <translation>DicoGIS {} est trop ancien pour fonctionner dans QGIS : la version 4.2.1 ou ultérieure est nécessaire.</translation>
     </message>
 </context><context>
-    <name>wdg_qgis_dicogis_settings</name>
+    <name>wdg_diqogis_settings</name>
     <message>
         <location filename="../../gui/dlg_settings.ui" line="0" />
         <source>DicoGIS - Settings</source>

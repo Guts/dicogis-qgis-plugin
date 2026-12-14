@@ -18,7 +18,7 @@ from pathlib import Path
 from packaging.version import parse
 
 # project
-from qgis_dicogis import __about__
+from diqogis import __about__
 
 
 # ############################################################################

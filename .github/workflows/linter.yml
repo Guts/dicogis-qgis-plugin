@@ -22,7 +22,7 @@ on:
       - .github/workflows/linter.yml
 
 env:
-  PROJECT_FOLDER: "qgis_dicogis"
+  PROJECT_FOLDER: "diqogis"
   PYTHON_VERSION: "3.12"
 
 

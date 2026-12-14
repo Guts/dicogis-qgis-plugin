@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from qgis_dicogis.toolbelt.env_var_parser import EnvVarParser
+from diqogis.toolbelt.env_var_parser import EnvVarParser
 
 
 class TestEnvVarParser(unittest.TestCase):

@@ -51,5 +51,5 @@ UI:
     - ui
   - changed-files:
     - any-glob-to-any-file:
-        - qgis_dicogis/**/*.ui
-        - qgis_dicogis/gui/**
+        - diqogis/**/*.ui
+        - diqogis/gui/**

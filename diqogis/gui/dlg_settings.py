@@ -20,15 +20,15 @@ from qgis.PyQt.QtGui import QDesktopServices, QIcon
 from qgis.PyQt.QtWidgets import QWidget
 
 # project
-from qgis_dicogis.__about__ import (
+from diqogis.__about__ import (
     __icon_path__,
     __title__,
     __uri_homepage__,
     __uri_tracker__,
     __version__,
 )
-from qgis_dicogis.toolbelt import PlgLogger, PlgOptionsManager
-from qgis_dicogis.toolbelt.preferences import PlgSettingsStructure
+from diqogis.toolbelt import PlgLogger, PlgOptionsManager
+from diqogis.toolbelt.preferences import PlgSettingsStructure
 
 
 if TYPE_CHECKING:

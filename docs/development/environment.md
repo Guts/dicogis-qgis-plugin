@@ -47,11 +47,11 @@ It's recommended to create a dedicated QGIS profile for the development of the p
 
     ```sh
     # Linux
-    qgis --profile plg_qgis_dicogis
+    qgis --profile plg_diqogis
     # Windows - OSGeo4W Shell
-    qgis-ltr --profile plg_qgis_dicogis
+    qgis-ltr --profile plg_diqogis
     # Windows - PowerShell opened in the QGIS installation directory
-    PS C:\Program Files\QGIS 3.40.4\LTR\bin> .\qgis-ltr-bin.exe --profile plg_qgis_dicogis
+    PS C:\Program Files\QGIS 3.40.4\LTR\bin> .\qgis-ltr-bin.exe --profile plg_diqogis
     ```
 
 1. Then, set the `QGIS_PLUGINPATH` environment variable to the path of the plugin in profile preferences:

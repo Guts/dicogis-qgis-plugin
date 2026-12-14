@@ -19,7 +19,7 @@ from enum import StrEnum
 from pathlib import Path
 
 # project
-from qgis_dicogis.__about__ import DIR_PLUGIN_ROOT
+from diqogis.__about__ import DIR_PLUGIN_ROOT
 
 
 # ############################################################################

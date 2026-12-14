@@ -19,9 +19,9 @@ from qgis.PyQt.QtCore import QCoreApplication, QEvent, pyqtSignal
 from qgis.PyQt.QtWidgets import QMainWindow, QToolBar
 
 # project
-from qgis_dicogis import plugin_main
-from qgis_dicogis.embedded_libs import add_embedded_libs_to_path
-from qgis_dicogis.plugin_main import (
+from diqogis import plugin_main
+from diqogis.embedded_libs import add_embedded_libs_to_path
+from diqogis.plugin_main import (
     DICOGIS_LOGGER_NAME,
     OBJECT_NAME_ACTION_HELP,
     OBJECT_NAME_ACTION_OPEN,

@@ -17,7 +17,7 @@ import keepachangelog
 sys.path.insert(0, f"{Path(__file__).parent.parent.resolve()}")
 
 # Package
-from qgis_dicogis import __about__
+from diqogis import __about__
 
 
 # -- Logging setup --
@@ -155,7 +155,7 @@ def generate_qdt_snippet(_) -> None:
 
     qdt_snippet: dict[str, str | bool | int] = {
         "name": "DicoGIS",
-        "folder_name": "qgis_dicogis",
+        "folder_name": "diqogis",
         "official_repository": True,
         "plugin_id": official_repository_id,
         "version": f"{latest_version}",

@@ -12,8 +12,8 @@ from qgis.PyQt.QtWidgets import QPushButton, QWidget
 from qgis.utils import iface
 
 # project package
-import qgis_dicogis.toolbelt.preferences as plg_prefs_hdlr
-from qgis_dicogis.__about__ import __title__
+import diqogis.toolbelt.preferences as plg_prefs_hdlr
+from diqogis.__about__ import __title__
 
 
 # ############################################################################

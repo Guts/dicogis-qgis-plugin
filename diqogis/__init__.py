@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from qgis.gui import QgisInterface
 
-    from qgis_dicogis.plugin_main import DicogisPlugin
+    from diqogis.plugin_main import DicogisPlugin
 
 
 def classFactory(iface: "QgisInterface") -> "DicogisPlugin":
