@@ -6,7 +6,7 @@
 # Usage: scripts/plugins_qgis_org_scan.sh diqogis.*.zip
 #
 # Like the site, bandit reads the .bandit file shipped in the zip (excluded paths)
-# and detect-secrets the .secrets.baseline. Here, the scan also fails on any finding
+# and detect-secrets the .secrets.baseline, if any. Here, the scan also fails on any finding
 # missing from the baseline, which the site doesn't check.
 
 set -euo pipefail
@@ -19,6 +19,7 @@ extracted_dir="$(mktemp -d)"
 trap 'rm -rf "$extracted_dir" "$extracted_dir.secrets.json"' EXIT
 unzip -q "$zip_path" -d "$extracted_dir"
 cd "$extracted_dir"
+baseline="$(find . -name .secrets.baseline -print -quit)"
 
 # a zip without its embedded packages would pass the scans and break in QGIS
 if ! compgen -G "*/embedded_external_libs/dicogis/__init__.py" > /dev/null; then
@@ -31,20 +32,17 @@ bandit -r . --quiet --skip "$BANDIT_SKIPPED_TESTS"
 echo "::endgroup::"
 
 echo "::group::detect-secrets"
-baseline="$(find . -name .secrets.baseline -print -quit)"
-if [[ -z "$baseline" ]]; then
-    echo "No .secrets.baseline in the zip."
-    exit 1
-fi
 detect-secrets scan --all-files --exclude-files 'metadata\.txt' \
     --exclude-files '\.secrets\.baseline' --disable-plugin IPPublicDetector . \
     > "$extracted_dir.secrets.json"
-python3 - "$baseline" "$extracted_dir.secrets.json" <<'EOF'
+python3 - "${baseline:-}" "$extracted_dir.secrets.json" <<'EOF'
 import json
 import sys
 
 
 def secrets(report: str) -> set[tuple[str, str]]:
+    if not report:  # no baseline in the zip
+        return set()
     with open(report, encoding="utf-8") as file:
         results = json.load(file)["results"]
     return {(s["filename"], s["hashed_secret"]) for f in results.values() for s in f}

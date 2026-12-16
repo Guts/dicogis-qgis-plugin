@@ -15,6 +15,7 @@ on:
       - requirements/embedded.txt
       - requirements/packaging.txt
       - scripts/plugins_qgis_org_scan.sh
+      - scripts/prune_embedded_libs.py
     tags:
       - "*"
 
@@ -27,6 +28,7 @@ on:
       - requirements/embedded.txt
       - requirements/packaging.txt
       - scripts/plugins_qgis_org_scan.sh
+      - scripts/prune_embedded_libs.py
 
 # Allow one concurrent deployment per branch/pr
 concurrency:
@@ -94,6 +96,8 @@ jobs:
             -r requirements/embedded.txt
           # console scripts of the CLI: useless inside QGIS
           rm -rf ${{ env.PROJECT_FOLDER }}/embedded_external_libs/bin
+          # runtime code only: no metadata, tests, examples... (licences kept apart)
+          python scripts/prune_embedded_libs.py ${{ env.PROJECT_FOLDER }}/embedded_external_libs
 
       - name: Amend gitignore to include compiled translations and add it to tracked files
         run: |
@@ -104,9 +108,9 @@ jobs:
           git add ${{ env.PROJECT_FOLDER }}/
           git add --force ${{ env.PROJECT_FOLDER }}/embedded_external_libs/
 
-          # configurations read by the security scan of plugins.qgis.org, in the zip
+          # configuration read by the security scan of plugins.qgis.org, in the zip
           # through --asset-path (ignored by git archive otherwise: untracked there)
-          cp .bandit .secrets.baseline ${{ env.PROJECT_FOLDER }}/
+          cp .bandit ${{ env.PROJECT_FOLDER }}/
 
       - name: Package the latest version
         env:
@@ -116,7 +120,7 @@ jobs:
           PAGES_URL=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url' 2>/dev/null || true)
           qgis-plugin-ci package latest \
             --allow-uncommitted-changes \
-            --asset-path ${{ env.PROJECT_FOLDER }}/.bandit --asset-path ${{ env.PROJECT_FOLDER }}/.secrets.baseline \
+            --asset-path ${{ env.PROJECT_FOLDER }}/.bandit \
             ${PAGES_URL:+--plugin-repo-url "$PAGES_URL"}
 
       - name: Replay the security scans of plugins.qgis.org
@@ -170,6 +174,8 @@ jobs:
             -r requirements/embedded.txt
           # console scripts of the CLI: useless inside QGIS
           rm -rf ${{ env.PROJECT_FOLDER }}/embedded_external_libs/bin
+          # runtime code only: no metadata, tests, examples... (licences kept apart)
+          python scripts/prune_embedded_libs.py ${{ env.PROJECT_FOLDER }}/embedded_external_libs
 
       - name: Amend gitignore to include compiled translations and add it to tracked files
         run: |
@@ -180,14 +186,14 @@ jobs:
           git add ${{ env.PROJECT_FOLDER }}/
           git add --force ${{ env.PROJECT_FOLDER }}/embedded_external_libs/
 
-          # configurations read by the security scan of plugins.qgis.org, in the zip
+          # configuration read by the security scan of plugins.qgis.org, in the zip
           # through --asset-path (ignored by git archive otherwise: untracked there)
-          cp .bandit .secrets.baseline ${{ env.PROJECT_FOLDER }}/
+          cp .bandit ${{ env.PROJECT_FOLDER }}/
 
       - name: Replay the security scans of plugins.qgis.org before publishing
         run: |
           qgis-plugin-ci package "$GITHUB_REF_NAME" --allow-uncommitted-changes \
-            --asset-path ${{ env.PROJECT_FOLDER }}/.bandit --asset-path ${{ env.PROJECT_FOLDER }}/.secrets.baseline
+            --asset-path ${{ env.PROJECT_FOLDER }}/.bandit
           scripts/plugins_qgis_org_scan.sh "${{ env.PROJECT_FOLDER }}.$GITHUB_REF_NAME.zip"
           rm "${{ env.PROJECT_FOLDER }}.$GITHUB_REF_NAME.zip"
           # qgis-plugin-ci resets the git index after packaging: without staging them
@@ -209,7 +215,7 @@ jobs:
           qgis-plugin-ci
           release ${GITHUB_REF/refs\/tags\//}
           --allow-uncommitted-changes
-          --asset-path ${{ env.PROJECT_FOLDER }}/.bandit --asset-path ${{ env.PROJECT_FOLDER }}/.secrets.baseline
+          --asset-path ${{ env.PROJECT_FOLDER }}/.bandit
           --create-plugin-repo
           --github-token "$GITHUB_TOKEN"
           --qgis-token "$QGIS_PLUGIN_TOKEN"
