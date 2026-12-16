@@ -1,23 +1,39 @@
 # Installation
 
-DicoGIS for QGIS needs QGIS 4.4 or later. It embeds DicoGIS and its dependencies: nothing else to install.
+DiqoGIS needs QGIS 4.4 or later. It embeds DicoGIS and its dependencies: nothing else to install.
 
 ## Stable version (recommended)
 
-Once published, the plugin is on the official QGIS plugins repository: <https://plugins.qgis.org/plugins/qgis_dicogis/>. In QGIS, **Plugins > Manage and Install Plugins...**, search for `DicoGIS` and install it.
+The plugin is published on the official QGIS plugins repository: <https://plugins.qgis.org/plugins/diqogis/>. In QGIS, **Plugins > Manage and Install Plugins...**, search for `DiqoGIS` and install it.
 
-## Development version
+## Beta versions released
 
-The development version is published as a custom repository on the GitHub Pages of the project:
+Beta versions (`1.0.0-beta4`...) are published on the same repository as experimental: tick **Show also experimental plugins** in the **Settings** tab of the plugins manager.
 
-1. In **Plugins > Manage and Install Plugins... > Settings**, add a repository with this URL: `https://guts.github.io/dicogis-qgis-plugin/plugins.xml`
-1. Tick **Show also experimental plugins**, then install `DicoGIS` from the **All** tab.
+## Earlier development version
+
+If you're an early adopter or a tester and can't wait for the release, the plugin is packaged for each commit on `main` and published in a custom repository. Use this address as repository URL in the QGIS plugins manager:
+
+```url
+https://guts.github.io/dicogis-qgis-plugin/plugins.xml
+```
+
+In QGIS:
+
+1. Menu **Plugins** > **Manage and Install Plugins...**
+1. **Settings** tab
+1. Under the list of repositories, click **Add...** and fill in the URL above
+1. Tick **Show also experimental plugins**: once the repository is added, the plugin appears in the **Not installed** tab.
+
+:::{warning}
+Depending on your configuration, restarting QGIS may be needed: the plugins manager doesn't always pick up a new third-party repository right away.
+:::
 
 The plugin of a pull request is a zip file attached to the run of its `📦 Package & 🚀 Release` workflow: install it with **Plugins > Manage and Install Plugins... > Install from ZIP**.
 
 ## DicoGIS installed in the Python of QGIS
 
-To use another DicoGIS than the embedded one (a development clone installed with `pip install -e`, for instance), set the environment variable `QGIS_DICOGIS_EMBEDDED_LIBS` to `off` (only the installed DicoGIS is used) or keep the default, `append` (an installed DicoGIS wins over the embedded one). It must be 4.2.1 or later.
+To use another DicoGIS than the embedded one (a development clone installed with `pip install -e`, for instance), set the environment variable `DICOGIS_EMBEDDED_LIBS` to `off` (only the installed DicoGIS is used) or keep the default, `append` (an installed DicoGIS wins over the embedded one). It must be 4.2.1 or later.
 
 ## Using this plugin with QGIS Deployment Toolbelt (QDT)
 

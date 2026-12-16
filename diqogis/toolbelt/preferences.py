@@ -16,7 +16,8 @@ from diqogis.toolbelt.env_var_parser import EnvVarParser
 
 
 # -- GLOBALS --
-PREFIX_ENV_VARIABLE = "QGIS_DICOGIS_"
+# same prefix as the settings of DicoGIS itself: one set of variables for both
+PREFIX_ENV_VARIABLE = "DICOGIS_"
 
 # ############################################################################
 # ########## Classes ###############
@@ -26,6 +27,11 @@ PREFIX_ENV_VARIABLE = "QGIS_DICOGIS_"
 @dataclass
 class PlgEnvVariableSettings:
     """Plugin settings from environnement variable"""
+
+    # the debug mode of DicoGIS (CLI, standalone application) also sets the plugin's
+    debug_mode: str = "DICOGIS_DEBUG"
+    # the version of the installed plugin, never read from the environment
+    version: str | None = None
 
     def env_variable_used(self, attribute: str, default_from_name: bool = True) -> str:
         """Get environnement variable used for environnement variable settings
@@ -40,6 +46,8 @@ class PlgEnvVariableSettings:
         """
         settings_env_variable: dict[str, Any] = asdict(self)
         env_variable = settings_env_variable.get(attribute, "")
+        if env_variable is None:
+            return ""
         if not env_variable and default_from_name:
             env_variable: str = f"{PREFIX_ENV_VARIABLE}{attribute}".upper()
         return env_variable

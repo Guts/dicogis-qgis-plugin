@@ -27,7 +27,7 @@ from diqogis.__about__ import DIR_PLUGIN_ROOT
 # ##################################
 
 DIR_EMBEDDED_LIBS: Path = DIR_PLUGIN_ROOT / "embedded_external_libs"
-ENV_EMBEDDED_LIBS: str = "QGIS_DICOGIS_EMBEDDED_LIBS"
+ENV_EMBEDDED_LIBS: str = "DICOGIS_EMBEDDED_LIBS"
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +56,7 @@ class EmbeddedLibsMode(StrEnum):
 def embedded_libs_mode(value: str | None = None) -> EmbeddedLibsMode:
     """Read the mode from its value or the environment variable.
 
-    :param value: mode, QGIS_DICOGIS_EMBEDDED_LIBS if None
+    :param value: mode, DICOGIS_EMBEDDED_LIBS if None
     :type value: str | None
 
     :return: the mode, APPEND when unset or unknown

@@ -1,4 +1,4 @@
-# DicoGIS - QGIS plugin
+# DiqoGIS - DicoGIS in QGIS
 
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -12,12 +12,12 @@ The plugin embeds the `dicogis` Python package and the dependencies QGIS doesn't
 
 ## Usage
 
-Once installed, a **DicoGIS** toolbar and a **Plugins > DicoGIS** menu open the DicoGIS window. The end of a run is shown in the message bar of QGIS and the logs of DicoGIS go to the **DicoGIS** tab of the messages panel. Publishing to GeoNetwork goes through the network classes of QGIS: proxy and authentication configurations of QGIS apply.
+Once installed, a **DiqoGIS** toolbar and a **Plugins > DiqoGIS** menu open the DicoGIS window. The end of a run is shown in the message bar of QGIS and the logs of DicoGIS go to the **DiqoGIS** tab of the messages panel. Publishing to GeoNetwork goes through the network classes of QGIS: proxy and authentication configurations of QGIS apply.
 
 | Environment variable | Values | Effect |
 | :------------------- | :----- | :----- |
-| `QGIS_DICOGIS_EMBEDDED_LIBS` | `append` (default), `prepend`, `off` | Where the embedded packages go on `sys.path`: after QGIS's packages, before them, or not at all (DicoGIS installed in the Python of QGIS) |
-| `QGIS_DICOGIS_DEBUG_MODE` | `true`, `false` | Debug mode of the plugin: DicoGIS's debug logs in the messages panel |
+| `DICOGIS_EMBEDDED_LIBS` | `append` (default), `prepend`, `off` | Where the embedded packages go on `sys.path`: after QGIS's packages, before them, or not at all (DicoGIS installed in the Python of QGIS) |
+| `DICOGIS_DEBUG` | `true`, `false` | Debug mode, of DicoGIS and of the plugin: debug logs in the messages panel (same variable as the standalone application) |
 
 The settings of DicoGIS itself (`DICOGIS_*` variables, `options.ini`) apply as for the standalone application, see [its documentation](https://guts.github.io/DicoGIS/).
 
