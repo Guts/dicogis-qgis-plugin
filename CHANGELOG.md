@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 -->
 
+## 1.0.0-beta4 - 2026-12-16
+
+- fix(security): pass the security scans of plugins.qgis.org by @Guts in <https://github.com/Guts/dicogis-qgis-plugin/pull/13>
+
 ## 1.0.0-beta3 - 2026-12-14
 
 - rename src folder in `diqogis` to match official repository folder name
