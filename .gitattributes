@@ -1,0 +1,2 @@
+# not shipped in the plugin zip (qgis-plugin-ci builds it with git archive)
+*.ts export-ignore
