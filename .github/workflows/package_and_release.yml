@@ -190,6 +190,10 @@ jobs:
             --asset-path ${{ env.PROJECT_FOLDER }}/.bandit --asset-path ${{ env.PROJECT_FOLDER }}/.secrets.baseline
           scripts/plugins_qgis_org_scan.sh "${{ env.PROJECT_FOLDER }}.$GITHUB_REF_NAME.zip"
           rm "${{ env.PROJECT_FOLDER }}.$GITHUB_REF_NAME.zip"
+          # qgis-plugin-ci resets the git index after packaging: without staging them
+          # again, the release would zip neither the embedded packages nor the .qm
+          git add ${{ env.PROJECT_FOLDER }}/
+          git add --force ${{ env.PROJECT_FOLDER }}/embedded_external_libs/
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
