@@ -37,7 +37,7 @@ At packaging time, `scripts/prune_embedded_libs.py` keeps only their runtime cod
 
 ## Security scans of plugins.qgis.org
 
-plugins.qgis.org blocks a version as soon as [its scanner](https://github.com/qgis/QGIS-Plugins-Website/blob/master/qgis-app/plugins/security_scanner.py) reports anything from bandit or detect-secrets, embedded packages included. It reads the configuration files found in the zip: here `.bandit`, kept at the root of the repository, which excludes the third-party packages embedded as they are published (openpyxl, et_xmlfile), whose false positives aren't ours to annotate. DicoGIS stays scanned: it justifies its own with `# nosec` comments. The bandit git hook reads it too (`--ini=.bandit`).
+plugins.qgis.org blocks a version as soon as [its scanner](https://github.com/qgis/QGIS-Plugins-Website/blob/master/qgis-app/plugins/security_scanner.py) reports anything from bandit or detect-secrets, embedded packages included. It reads the configuration files found in the zip: here `.bandit`, kept at the root of the repository, which excludes the third-party packages embedded as they are published (openpyxl), whose false positives aren't ours to annotate. DicoGIS stays scanned: it justifies its own with `# nosec` comments. The bandit git hook reads it too (`--ini=.bandit`).
 
 No `.secrets.baseline` is needed since the metadata of the embedded packages is pruned (pgserviceparser's README, in its `METADATA`, held an example password). If one becomes necessary, generate it from the folder where the zip was extracted, review it, set `is_secret` to `false` on each entry, and ship it like `.bandit`.
 

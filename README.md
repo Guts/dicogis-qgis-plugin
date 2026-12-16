@@ -5,7 +5,7 @@
 
 Open [DicoGIS](https://github.com/Guts/DicoGIS) inside QGIS (4.4 or later): inventory the geospatial datasets of a folder tree or of PostGIS databases (CRS, geometry, fields, extent, size...), write them in an Excel workbook, JSON or ISO 19139 files, and publish them to a uData or GeoNetwork catalog.
 
-The plugin embeds the `dicogis` Python package and the dependencies QGIS doesn't ship (openpyxl, et-xmlfile, pgserviceparser): nothing else to install. DicoGIS runs in the process of QGIS and leaves it as QGIS set it (GDAL settings, locale, translators).
+The plugin embeds the `dicogis` Python package and the dependencies QGIS doesn't ship (openpyxl, pgserviceparser): nothing else to install. DicoGIS runs in the process of QGIS and leaves it as QGIS set it (GDAL settings, locale, translators).
 
 - Documentation: <https://guts.github.io/dicogis-qgis-plugin/>
 - DicoGIS itself (CLI, standalone application): <https://github.com/Guts/DicoGIS>
@@ -36,4 +36,4 @@ The plugin was generated with the [QGIS Plugin Templater](https://oslandia.gitla
 
 ## License
 
-Distributed under the terms of the [`GPLv2+` license](LICENSE). DicoGIS, embedded, is under the Apache-2.0 license, openpyxl, et-xmlfile and pgserviceparser under the MIT license.
+Distributed under the terms of the [`GPLv2+` license](LICENSE). DicoGIS, embedded, is under the Apache-2.0 license, openpyxl and pgserviceparser under the MIT license.
