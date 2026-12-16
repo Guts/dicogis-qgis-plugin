@@ -20,6 +20,12 @@ trap 'rm -rf "$extracted_dir" "$extracted_dir.secrets.json"' EXIT
 unzip -q "$zip_path" -d "$extracted_dir"
 cd "$extracted_dir"
 
+# a zip without its embedded packages would pass the scans and break in QGIS
+if ! compgen -G "*/embedded_external_libs/dicogis/__init__.py" > /dev/null; then
+    echo "DicoGIS isn't embedded in the zip."
+    exit 1
+fi
+
 echo "::group::bandit"
 bandit -r . --quiet --skip "$BANDIT_SKIPPED_TESTS"
 echo "::endgroup::"
