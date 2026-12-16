@@ -16,8 +16,8 @@ Once installed, a **DiqoGIS** toolbar and a **Plugins > DiqoGIS** menu open the 
 
 | Environment variable | Values | Effect |
 | :------------------- | :----- | :----- |
-| `QGIS_DICOGIS_EMBEDDED_LIBS` | `append` (default), `prepend`, `off` | Where the embedded packages go on `sys.path`: after QGIS's packages, before them, or not at all (DicoGIS installed in the Python of QGIS) |
-| `QGIS_DICOGIS_DEBUG_MODE` | `true`, `false` | Debug mode of the plugin: DicoGIS's debug logs in the messages panel |
+| `DICOGIS_EMBEDDED_LIBS` | `append` (default), `prepend`, `off` | Where the embedded packages go on `sys.path`: after QGIS's packages, before them, or not at all (DicoGIS installed in the Python of QGIS) |
+| `DICOGIS_DEBUG` | `true`, `false` | Debug mode, of DicoGIS and of the plugin: debug logs in the messages panel (same variable as the standalone application) |
 
 The settings of DicoGIS itself (`DICOGIS_*` variables, `options.ini`) apply as for the standalone application, see [its documentation](https://guts.github.io/DicoGIS/).
 

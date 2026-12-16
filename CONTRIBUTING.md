@@ -33,7 +33,7 @@ python -m pip install --no-deps --only-binary=:all: --target diqogis/embedded_ex
 
 At packaging time, `scripts/prune_embedded_libs.py` keeps only their runtime code: it removes the metadata folders (`*.dist-info`), tests, examples, docs and caches, and keeps their licences in `diqogis/embedded_external_libs/LICENSES/`.
 
-`QGIS_DICOGIS_EMBEDDED_LIBS` sets where they go on `sys.path`: `append` (default, the packages already installed in QGIS's Python win), `prepend` (the embedded ones win) or `off` (DicoGIS installed in QGIS's Python, for instance with `pip install -e` of a DicoGIS clone).
+`DICOGIS_EMBEDDED_LIBS` sets where they go on `sys.path`: `append` (default, the packages already installed in QGIS's Python win), `prepend` (the embedded ones win) or `off` (DicoGIS installed in QGIS's Python, for instance with `pip install -e` of a DicoGIS clone).
 
 ## Security scans of plugins.qgis.org
 

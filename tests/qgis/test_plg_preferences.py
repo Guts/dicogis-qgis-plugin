@@ -20,7 +20,6 @@ from qgis.testing import unittest
 # project
 from diqogis.__about__ import __version__
 from diqogis.toolbelt.preferences import (
-    PREFIX_ENV_VARIABLE,
     PlgOptionsManager,
     PlgSettingsStructure,
 )
@@ -48,45 +47,33 @@ class TestPlgPreferences(unittest.TestCase):
     def test_bool_env_variable(self):
         """Test settings with environment value."""
         manager = PlgOptionsManager()
-        with patch.dict(
-            os.environ, {f"{PREFIX_ENV_VARIABLE}DEBUG_MODE": "true"}, clear=True
-        ):
+        with patch.dict(os.environ, {"DICOGIS_DEBUG": "true"}, clear=True):
             settings = manager.get_plg_settings()
             self.assertEqual(settings.debug_mode, True)
 
-        with patch.dict(
-            os.environ, {f"{PREFIX_ENV_VARIABLE}DEBUG_MODE": "false"}, clear=True
-        ):
+        with patch.dict(os.environ, {"DICOGIS_DEBUG": "false"}, clear=True):
             settings = manager.get_plg_settings()
             self.assertEqual(settings.debug_mode, False)
 
-        with patch.dict(
-            os.environ, {f"{PREFIX_ENV_VARIABLE}DEBUG_MODE": "on"}, clear=True
-        ):
+        with patch.dict(os.environ, {"DICOGIS_DEBUG": "on"}, clear=True):
             settings = manager.get_plg_settings()
             self.assertEqual(settings.debug_mode, True)
 
-        with patch.dict(
-            os.environ, {f"{PREFIX_ENV_VARIABLE}DEBUG_MODE": "off"}, clear=True
-        ):
+        with patch.dict(os.environ, {"DICOGIS_DEBUG": "off"}, clear=True):
             settings = manager.get_plg_settings()
             self.assertEqual(settings.debug_mode, False)
 
-        with patch.dict(
-            os.environ, {f"{PREFIX_ENV_VARIABLE}DEBUG_MODE": "1"}, clear=True
-        ):
+        with patch.dict(os.environ, {"DICOGIS_DEBUG": "1"}, clear=True):
             settings = manager.get_plg_settings()
             self.assertEqual(settings.debug_mode, True)
 
-        with patch.dict(
-            os.environ, {f"{PREFIX_ENV_VARIABLE}DEBUG_MODE": "0"}, clear=True
-        ):
+        with patch.dict(os.environ, {"DICOGIS_DEBUG": "0"}, clear=True):
             settings = manager.get_plg_settings()
             self.assertEqual(settings.debug_mode, False)
 
         with patch.dict(
             os.environ,
-            {f"{PREFIX_ENV_VARIABLE}DEBUG_MODE": "invalid_value"},
+            {"DICOGIS_DEBUG": "invalid_value"},
             clear=True,
         ):
             settings = manager.get_plg_settings()
