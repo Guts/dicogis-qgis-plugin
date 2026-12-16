@@ -31,24 +31,21 @@ The plugin embeds DicoGIS and the dependencies QGIS doesn't ship (`requirements/
 python -m pip install --no-deps --only-binary=:all: --target diqogis/embedded_external_libs -r requirements/embedded.txt
 ```
 
+At packaging time, `scripts/prune_embedded_libs.py` keeps only their runtime code: it removes the metadata folders (`*.dist-info`), tests, examples, docs and caches, and keeps their licences in `diqogis/embedded_external_libs/LICENSES/`.
+
 `QGIS_DICOGIS_EMBEDDED_LIBS` sets where they go on `sys.path`: `append` (default, the packages already installed in QGIS's Python win), `prepend` (the embedded ones win) or `off` (DicoGIS installed in QGIS's Python, for instance with `pip install -e` of a DicoGIS clone).
 
 ## Security scans of plugins.qgis.org
 
-plugins.qgis.org blocks a version as soon as [its scanner](https://github.com/qgis/QGIS-Plugins-Website/blob/master/qgis-app/plugins/security_scanner.py) reports anything from bandit or detect-secrets, embedded packages included. It reads two configuration files found in the zip, kept at the root of the repository:
+plugins.qgis.org blocks a version as soon as [its scanner](https://github.com/qgis/QGIS-Plugins-Website/blob/master/qgis-app/plugins/security_scanner.py) reports anything from bandit or detect-secrets, embedded packages included. It reads the configuration files found in the zip: here `.bandit`, kept at the root of the repository, which excludes the third-party packages embedded as they are published (openpyxl, et_xmlfile), whose false positives aren't ours to annotate. DicoGIS stays scanned: it justifies its own with `# nosec` comments. The bandit git hook reads it too (`--ini=.bandit`).
 
-- `.bandit` excludes the third-party packages embedded as they are published (openpyxl, et_xmlfile), whose false positives aren't ours to annotate. DicoGIS stays scanned: it justifies its own with `# nosec` comments. The bandit git hook reads it too (`--ini=.bandit`).
-- `.secrets.baseline` lists the findings reviewed as false positives (the example password in pgserviceparser's README, in its `METADATA`). When an embedded package changes, regenerate it from the folder where the zip was extracted, then review it and set `is_secret` to `false` on each entry:
+No `.secrets.baseline` is needed since the metadata of the embedded packages is pruned (pgserviceparser's README, in its `METADATA`, held an example password). If one becomes necessary, generate it from the folder where the zip was extracted, review it, set `is_secret` to `false` on each entry, and ship it like `.bandit`.
 
-  ```sh
-  detect-secrets scan --all-files --exclude-files 'metadata\.txt' --exclude-files '\.secrets\.baseline' --disable-plugin IPPublicDetector . > .secrets.baseline
-  ```
-
-CI copies both into the plugin folder and adds them to the zip with `--asset-path`, on `package` and `release` alike: a release without them would be scanned without them. Then it replays both scans on the zip with `scripts/plugins_qgis_org_scan.sh`, before any release. Locally:
+CI copies `.bandit` into the plugin folder and adds it to the zip with `--asset-path`, on `package` and `release` alike: a release without it would be scanned without it. Then it replays both scans on the zip with `scripts/plugins_qgis_org_scan.sh`, before any release. Locally, with the embedded packages installed and pruned as above:
 
 ```sh
 python -m pip install -r requirements/packaging.txt
-cp .bandit .secrets.baseline diqogis/
-qgis-plugin-ci package 0.0.0 --allow-uncommitted-changes --asset-path diqogis/.bandit --asset-path diqogis/.secrets.baseline
+cp .bandit diqogis/
+qgis-plugin-ci package 0.0.0 --allow-uncommitted-changes --asset-path diqogis/.bandit
 scripts/plugins_qgis_org_scan.sh diqogis.0.0.0.zip
 ```
