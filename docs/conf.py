@@ -154,7 +154,7 @@ def generate_qdt_snippet(_) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     qdt_snippet: dict[str, str | bool | int] = {
-        "name": "DicoGIS",
+        "name": "DiqoGIS",
         "folder_name": "diqogis",
         "official_repository": True,
         "plugin_id": official_repository_id,

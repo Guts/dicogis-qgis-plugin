@@ -30,4 +30,4 @@ The following table lists the available parameters with their associated environ
 | Enable debug mode | `QGIS_DICOGIS_DEBUG_MODE` | `False` |
 | Embedded packages on `sys.path`: `append`, `prepend` or `off` | `QGIS_DICOGIS_EMBEDDED_LIBS` | `append` |
 
-The settings of DicoGIS itself (`DICOGIS_*` environment variables, `options.ini`) apply inside QGIS as in the standalone application: see [the DicoGIS documentation](https://guts.github.io/DicoGIS/). In debug mode, DicoGIS's debug logs go to the `DicoGIS` tab of the messages panel.
+The settings of DicoGIS itself (`DICOGIS_*` environment variables, `options.ini`) apply inside QGIS as in the standalone application: see [the DicoGIS documentation](https://guts.github.io/DicoGIS/). In debug mode, DicoGIS's debug logs go to the `DiqoGIS` tab of the messages panel.
