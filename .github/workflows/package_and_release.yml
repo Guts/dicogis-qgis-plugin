@@ -13,6 +13,8 @@ on:
       - 'docs/**/*'
       - "diqogis/**/*"
       - requirements/embedded.txt
+      - requirements/packaging.txt
+      - scripts/plugins_qgis_org_scan.sh
     tags:
       - "*"
 
@@ -23,6 +25,8 @@ on:
       - .github/workflows/package_and_release.yml
       - "diqogis/**/*"
       - requirements/embedded.txt
+      - requirements/packaging.txt
+      - scripts/plugins_qgis_org_scan.sh
 
 # Allow one concurrent deployment per branch/pr
 concurrency:
@@ -110,6 +114,9 @@ jobs:
             --allow-uncommitted-changes \
             ${PAGES_URL:+--plugin-repo-url "$PAGES_URL"}
 
+      - name: Replay the security scans of plugins.qgis.org
+        run: scripts/plugins_qgis_org_scan.sh ${{ env.PROJECT_FOLDER }}.*.zip
+
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PROJECT_FOLDER }}-latest
@@ -167,6 +174,12 @@ jobs:
           # git add full project, embedded packages included (ignored by git)
           git add ${{ env.PROJECT_FOLDER }}/
           git add --force ${{ env.PROJECT_FOLDER }}/embedded_external_libs/
+
+      - name: Replay the security scans of plugins.qgis.org before publishing
+        run: |
+          qgis-plugin-ci package "$GITHUB_REF_NAME" --allow-uncommitted-changes
+          scripts/plugins_qgis_org_scan.sh "${{ env.PROJECT_FOLDER }}.$GITHUB_REF_NAME.zip"
+          rm "${{ env.PROJECT_FOLDER }}.$GITHUB_REF_NAME.zip"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3

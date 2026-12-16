@@ -2,3 +2,7 @@
 # ---------
 
 qgis-plugin-ci>=2.11.1,<3
+
+# security scans of plugins.qgis.org, replayed on the zip
+bandit>=1.9.4,<2
+detect-secrets>=1.5.0,<2
