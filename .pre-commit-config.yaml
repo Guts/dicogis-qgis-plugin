@@ -55,6 +55,7 @@ repos:
       - id: bandit
         files: ^diqogis/.*\.py$
         args:
+          - --ini=.bandit
           - --quiet
 
 ci:

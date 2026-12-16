@@ -1,0 +1,5 @@
+[bandit]
+# third-party libraries embedded as they are published: their false positives
+# (asserts, "token" or "password" names, xml imports) are not ours to annotate.
+# DicoGIS, embedded too, stays scanned: it justifies its own with # nosec.
+exclude = */embedded_external_libs/openpyxl/*,*/embedded_external_libs/et_xmlfile/*
