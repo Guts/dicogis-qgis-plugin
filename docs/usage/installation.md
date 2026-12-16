@@ -4,7 +4,7 @@ DicoGIS for QGIS needs QGIS 4.4 or later. It embeds DicoGIS and its dependencies
 
 ## Stable version (recommended)
 
-Once published, the plugin is on the official QGIS plugins repository: <https://plugins.qgis.org/plugins/qgis_dicogis/>. In QGIS, **Plugins > Manage and Install Plugins...**, search for `DicoGIS` and install it.
+Once published, the plugin is on the official QGIS plugins repository: <https://plugins.qgis.org/plugins/diqogis/>. In QGIS, **Plugins > Manage and Install Plugins...**, search for `DicoGIS` and install it.
 
 ## Development version
 
